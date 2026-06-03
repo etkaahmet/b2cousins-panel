@@ -1,0 +1,17 @@
+{
+  "name": "B2Cousins Panel",
+  "short_name": "B2C Panel",
+  "description": "B2Cousins atölye yönetim paneli — sipariş, üretim, kargo, sosyal medya.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2c1f15",
+  "theme_color": "#2c1f15",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

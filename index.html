@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B2Cousins · Panel</title>
+<meta name="theme-color" content="#2c1f15">
+<meta name="description" content="B2Cousins atölye yönetim paneli — sipariş, üretim, kargo ve sosyal medya takibi.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / ROLE SELECT -->
+<div class="login" id="login">
+  <img src="icons/icon-192.png" alt="B2Cousins">
+  <h1>B2Cousins</h1>
+  <p>Atölye Yönetim Paneli — kimsin?</p>
+  <div class="roles" id="roleList"></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="container row">
+      <div class="tb-brand">
+        <img src="icons/icon-192.png" alt="">
+        <div><b>B2Cousins</b><small id="tbRole">Panel</small></div>
+      </div>
+      <div class="tb-right">
+        <button class="bell" id="bellBtn" aria-label="Bildirimler">🔔<span class="dot hidden" id="bellDot">0</span></button>
+        <button class="who" id="whoBtn"><span class="av" id="whoAv">E</span><span id="whoName">—</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="view" id="view-home"></section>
+    <section class="view hidden" id="view-orders"></section>
+    <section class="view hidden" id="view-social"></section>
+    <section class="view hidden" id="view-notif"></section>
+  </main>
+
+  <nav class="tabbar container" id="tabbar">
+    <button data-tab="home" class="active"><span class="i">🏠</span>Özet</button>
+    <button data-tab="orders"><span class="i">📦</span>Siparişler</button>
+    <button data-tab="social"><span class="i">📱</span>Sosyal</button>
+    <button data-tab="notif"><span class="i">🔔</span>Bildirim</button>
+  </nav>
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">Yeni Sipariş</h3>
+    <form id="orderForm">
+      <div class="field"><label>Ürün</label>
+        <select id="fProduct">
+          <option>Kişiye Özel LED Gece Lambası</option>
+          <option>3D Litofani Foto Lamba</option>
+          <option>3D Şehir Haritası Tablo</option>
+          <option>Kurumsal Plaket / Ödül</option>
+          <option>Söz & Nişan Hediyelik Seti</option>
+          <option>Hat & Dua Panosu</option>
+          <option>Bebek Odası İsim Panosu</option>
+          <option>Kişiye Özel Anahtarlık</option>
+          <option>Diğer</option>
+        </select>
+      </div>
+      <div class="field"><label>Müşteri</label><input id="fCustomer" placeholder="İsim / mağaza"></div>
+      <div class="field"><label>Kanal</label>
+        <select id="fChannel"><option>Etsy</option><option>Trendyol</option><option>Web (b2cousins.com)</option><option>Instagram DM</option><option>WhatsApp</option><option>Diğer</option></select>
+      </div>
+      <div class="field"><label>Tutar (₺)</label><input id="fPrice" type="number" inputmode="numeric" placeholder="549"></div>
+      <div class="field"><label>Kişiselleştirme notu</label><textarea id="fNote" placeholder="İsim, tarih, renk, özel istek..."></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-block" id="modalCancel">Vazgeç</button>
+        <button type="submit" class="btn btn-amber btn-block">Sipariş Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
